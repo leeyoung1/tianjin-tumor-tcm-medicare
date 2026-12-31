@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>天津市现行医保肿瘤门特中成药目录（共 29 种）</title>
+  <meta
+    name="description"
+    content="依据天津市医保局《津医保局发〔2025〕17号》《津医保局发〔2025〕96号》，整理天津市现行癌症放化疗和镇痛治疗门特（C标识）包含的全部29种中成药清单、甲乙分类、限定支付范围与常见未纳入品种速查。"
+  />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="天津市现行医保肿瘤门特中成药目录（共 29 种）" />
+  <meta
+    property="og:description"
+    content="依据津医保局发〔2025〕17号与2025/2026版国家医保目录，支持按药名搜索、按甲乙类/谈判药筛选，并附未标C常见肿瘤中成药提醒。"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-kicker">
+        <span>天津市基本医疗保险 · 门诊特定疾病</span>
+        <span class="sep">·</span>
+        <span>津医保局发〔2025〕17号</span>
+        <span class="sep">·</span>
+        <span>津医保局发〔2025〕96号</span>
+      </div>
+      <h1>天津市现行医保肿瘤门特中成药目录</h1>
+      <p class="hero-subtitle">
+        在天津市现行医保政策中，肿瘤门特的正式病种为<strong>“癌症病人的门诊放疗化疗和镇痛治疗”</strong>，目录标识为 <code>C</code>（兼用于肾/肝移植抗排异的升白补血中成药标注为 <code>BCI</code>，同样涵盖 <code>C</code>）。以下整理自官方目录附件中全部 <strong>29 种</strong>带 <code>C</code> 标识的中成药，并已核对 2025 版（2026 年现行）及 2026 版（2027 年 1 月 1 日起执行）国家医保目录衔接情况。
+      </p>
+
+      <div class="metrics-row" aria-label="目录统计概览">
+        <div class="metric">
+          <div class="metric-value">29<span class="unit">种</span></div>
+          <div class="metric-label">肿瘤门特中成药合计</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">3<span class="unit">种</span></div>
+          <div class="metric-label">医保甲类（常规目录）</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">24<span class="unit">种</span></div>
+          <div class="metric-label">医保乙类（常规目录）</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">2<span class="unit">种</span></div>
+          <div class="metric-label">协议期内国家谈判药</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button id="copy-list-btn" class="btn btn-primary" type="button">复制完整清单</button>
+        <button id="print-btn" class="btn" type="button">打印 / 存为 PDF</button>
+      </div>
+    </header>
+
+    <div class="toolbar-wrap">
+      <div class="toolbar" role="search" aria-label="目录检索与筛选">
+        <div class="search-row">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="drug-search"
+            class="search-input"
+            type="search"
+            placeholder="输入药名、剂型或适应症搜索（如：槐耳、西黄丸、康莱特、肝癌…）"
+            autocomplete="off"
+          />
+          <button id="search-clear" class="search-clear" type="button" aria-label="清除搜索">&times;</button>
+        </div>
+
+        <div class="filter-bar">
+          <div id="filter-pills" class="filter-pills" role="group" aria-label="按分类筛选">
+            <button class="pill active" type="button" data-filter="all" aria-pressed="true">全部 29 种</button>
+            <button class="pill" type="button" data-filter="a" aria-pressed="false">甲类 (3)</button>
+            <button class="pill" type="button" data-filter="b-reg" aria-pressed="false">乙类常规 (24)</button>
+            <button class="pill" type="button" data-filter="neg" aria-pressed="false">国谈药 (2)</button>
+            <button class="pill" type="button" data-filter="limited" aria-pressed="false">有支付限定 (7)</button>
+            <button class="pill" type="button" data-filter="bci" aria-pressed="false">BCI 多病种 (4)</button>
+          </div>
+          <div id="result-count" class="result-count" aria-live="polite">显示 29 / 29 种</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="excluded-alert" class="excluded-alert" role="status" aria-live="polite"></div>
+
+    <main id="catalog-root"></main>
+
+    <div id="empty-state" class="empty-state">
+      <p>当前筛选或搜索条件下没有找到带 <code>C</code> 标识的肿瘤门特中成药。</p>
+      <button id="reset-filters" class="btn" type="button">重置搜索与筛选</button>
+    </div>
+
+    <section class="guidance-section" aria-labelledby="guidance-heading">
+      <h2 id="guidance-heading">实操避坑与政策要点</h2>
+      <div class="guidance-grid">
+        <article class="guidance-card">
+          <h3>1. 严分剂型：绝大多数中成药注射液未纳入</h3>
+          <p>
+            除国谈药<strong>康莱特注射液</strong>外，国家医保目录中的其余抗肿瘤及肿瘤辅助中成药注射液（如华蟾素注射液、艾迪注射液、复方苦参注射液、通关藤/消癌平注射液、鸦胆子油乳注射液、参芪扶正注射液、康艾注射液等）在天津均<strong>未标 C 标识</strong>，不能走肿瘤门特报销。
+          </p>
+        </article>
+        <article class="guidance-card">
+          <h3>2. 口服剂型归并规则</h3>
+          <p>
+            按国家医保目录凡例，“丸剂”含水丸、蜜丸、水蜜丸、糊丸、浓缩丸、微丸（<strong>不含滴丸</strong>）；“胶囊”指硬胶囊（<strong>不含软胶囊</strong>）。目录未归并的剂型（如软胶囊、滴丸、注射液）须与目录名称严格一致。
+          </p>
+        </article>
+        <article class="guidance-card">
+          <h3>3. 肿瘤门特中的中药饮片范围</h3>
+          <p>
+            根据《津医保局发〔2025〕17号》，癌症病人的门诊放疗化疗和镇痛治疗门特下，中药饮片仅保障“以中医理论为指导，遵循辨证论治和方剂配伍原则开具的<strong>镇痛治疗</strong>中药处方”。
+          </p>
+        </article>
+        <article class="guidance-card">
+          <h3>4. 2026 / 2027 目录衔接与动态维护</h3>
+          <p>
+            原国谈药<strong>复方黄黛片</strong>自 2026 年 1 月 1 日起已转入常规目录；上述 29 种中成药在 2025 版及 2026 版（2027 年起执行）国家目录中均继续保留且无新增肿瘤中成药。实际开方仍请以<strong>“津医保”APP</strong>或定点医院医保系统实时标识为准。
+          </p>
+        </article>
+      </div>
+
+      <details class="excluded-details">
+        <summary>速查：国家医保目录内但天津未标 C（不走肿瘤门特）的常见肿瘤中成药</summary>
+        <div class="excluded-body">
+          <h4>中成药注射液（未标 C，9 种）</h4>
+          <div id="excluded-injections" class="tag-cloud"></div>
+          <h4>口服 / 外用中成药（未标 C，13 种）</h4>
+          <div id="excluded-orals" class="tag-cloud"></div>
+        </div>
+      </details>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-links">
+        <div>
+          政策依据 1：<a href="https://m12333.cn/policy/pympy.html" target="_blank" rel="noopener noreferrer">天津市关于完善我市门诊特定疾病药品保障范围的通知（津医保局发〔2025〕17号）</a>
+        </div>
+        <div>
+          政策依据 2：<a href="https://m12333.cn/policy/suwpa.html" target="_blank" rel="noopener noreferrer">天津市关于执行国家基本医疗保险、工伤保险和生育保险药品目录及商业健康保险创新药品目录（2025年）相关工作的通知（津医保局发〔2025〕96号）</a>
+        </div>
+      </div>
+      <p class="footer-disclaimer">
+        整理日期：2026 年 12 月 31 日。本页面仅作政策检索参考，不作为医师诊疗依据；天津市医保部门原则上每年对门特药品保障范围及品规信息进行动态调整，实际报销与自付比例请以定点医疗机构医保结算系统及“津医保”官方渠道为准。
+      </p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
